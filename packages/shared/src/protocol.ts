@@ -226,6 +226,12 @@ export const IPC = {
     gitHistory: "xueer/git/history",
     /** Restore the project to one saved version; the UI asks for confirmation. */
     gitRollback: "xueer/git/rollback",
+    /** Local branches available to create or switch in the git panel. */
+    gitBranches: "xueer/git/branches",
+    /** Create a branch at HEAD and switch to it. */
+    gitCreateBranch: "xueer/git/createBranch",
+    /** Switch to an existing local branch. */
+    gitSwitchBranch: "xueer/git/switchBranch",
     /** Read-only backup plan: where it would go and how many versions are new. */
     gitPushPreview: "xueer/git/pushPreview",
     /** Send the confirmed versions to the remote; the UI asks for confirmation. */
