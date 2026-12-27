@@ -2713,6 +2713,7 @@ sklm: {
     closeAllTabs: "Tüm sekmeleri kapat",
     tabs: {
       review: "İnceleme",
+      gallery: "Galeri",
       browser: "Tarayıcı",
       file: "Dosyalar",
       plugin: "Eklenti görünümü",
@@ -2720,6 +2721,11 @@ sklm: {
     },
     pluginView: {
       failed: "Bu görünüm yüklenemedi. Eklentiyi yeniden yükleyip deneyin.",
+    },
+    gallery: {
+      title: "Oluşturulan görseller",
+      count: "{{count}} görsel",
+      empty: "Bu sohbette oluşturulan görseller burada görünecek.",
     },
     empty: {
     },

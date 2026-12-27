@@ -2702,6 +2702,7 @@ sklm: {
     "closeAllTabs": "Fermer tous les onglets",
     "tabs": {
       "review": "Réviser",
+      "gallery": "Galerie",
       "browser": "Navigateur",
       "file": "Fichiers",
       "plugin": "Vue du plugin",
@@ -2709,6 +2710,11 @@ sklm: {
     },
     "pluginView": {
       "failed": "Cette vue n'a pas pu être chargée. Rechargez le plugin et réessayez."
+    },
+    "gallery": {
+      "title": "Images générées",
+      "count": "{{count}} images",
+      "empty": "Les images générées dans cette conversation apparaîtront ici."
     },
     "empty": {
     },
