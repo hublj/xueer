@@ -2714,6 +2714,7 @@ sklm: {
     "gallery": {
       "title": "Imágenes generadas",
       "count": "{{count}} imágenes",
+      "wheelHint": "Desplaza para cambiar de imagen",
       "empty": "Las imágenes generadas en esta conversación aparecerán aquí."
     },
     "empty": {

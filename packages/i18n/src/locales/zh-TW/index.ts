@@ -2709,6 +2709,7 @@ sklm: {
     gallery: {
       title: "生成的圖片",
       count: "{{count}} 張圖片",
+      wheelHint: "滾動滑鼠切換圖片",
       empty: "目前對話生成的圖片會顯示在這裡。",
     },
     empty: {

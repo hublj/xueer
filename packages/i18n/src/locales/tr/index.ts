@@ -2725,6 +2725,7 @@ sklm: {
     gallery: {
       title: "Oluşturulan görseller",
       count: "{{count}} görsel",
+      wheelHint: "Görseller arasında geçmek için kaydırın",
       empty: "Bu sohbette oluşturulan görseller burada görünecek.",
     },
     empty: {

@@ -2741,6 +2741,7 @@ sklm: {
     gallery: {
       title: "Generated images",
       count: "{{count}} images",
+      wheelHint: "Scroll to switch images",
       empty: "Images generated in this conversation will appear here.",
     },
     empty: {

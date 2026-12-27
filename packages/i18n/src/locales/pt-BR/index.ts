@@ -2681,6 +2681,7 @@ export const ptBR = {
     gallery: {
       title: "Imagens geradas",
       count: "{{count}} imagens",
+      wheelHint: "Role para trocar de imagem",
       empty: "As imagens geradas nesta conversa aparecerão aqui.",
     },
     empty: {

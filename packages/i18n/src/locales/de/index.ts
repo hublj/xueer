@@ -2714,6 +2714,7 @@ sklm: {
     "gallery": {
       "title": "Generierte Bilder",
       "count": "{{count}} Bilder",
+      "wheelHint": "Mit dem Mausrad zwischen Bildern wechseln",
       "empty": "In dieser Unterhaltung generierte Bilder erscheinen hier."
     },
     "empty": {

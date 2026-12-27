@@ -2731,6 +2731,7 @@ sklm: {
     gallery: {
       title: "생성된 이미지",
       count: "이미지 {{count}}장",
+      wheelHint: "스크롤하여 이미지 전환",
       empty: "이 대화에서 생성된 이미지가 여기에 표시됩니다.",
     },
     empty: {
