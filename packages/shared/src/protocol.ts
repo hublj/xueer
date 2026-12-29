@@ -3,6 +3,18 @@ export const SCHEMA_VERSION = 16 as const;
 export const APP_ID = "com.xueer.pai";
 export const APP_NAME = "雪儿";
 export const APP_VERSION = "1.12.1";
+/** Vendored Pi kernel version, kept in sync with vendor/pi/upstream.json by `pnpm check:pi-kernel`. */
+export const PI_KERNEL_VERSION = "1.12.0";
+export const PI_KERNEL_PACKAGES = [
+  "pi-agent-core",
+  "pi-ai",
+  "pi-codemode",
+  "pi-coding-agent",
+  "pi-mcp",
+  "pi-schema",
+  "pi-telemetry",
+  "pi-tui",
+] as const;
 
 export const APP_MENU_COMMANDS = [
   "newTask",

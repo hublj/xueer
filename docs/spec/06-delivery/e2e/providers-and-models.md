@@ -2436,11 +2436,11 @@ Image-model marking explains chat/default-menu exclusion and distinguishes gener
 
 ## E2E-PI-152-kernel-upgrade
 
-- **Preconditions:** Exact Pi 1.5.2 release-group pins and rebased package
-  patches in a dedicated worktree, isolated fixture state, and no real provider
+- **Preconditions:** Vendored Pi 1.12.0 release group under `vendor/pi/` with
+  its delta patches applied, isolated fixture state, and no real provider
   credentials.
-- **Steps:** Run the runtime, native Pi session, identity, and patch-gate
-  suites against the installed 1.5.2 packages. Drive an Anthropic-compatible
+- **Steps:** Run the runtime, native Pi session, identity, and kernel-gate
+  suites against the vendored 1.12.0 packages. Drive an Anthropic-compatible
   loopback gateway with message threads enabled through a main turn, a
   delegate request and a compaction summary that share the session id, then a
   second main turn. Dispose the runtime and start a new one for the same
@@ -2450,13 +2450,12 @@ Image-model marking explains chat/default-menu exclusion and distinguishes gener
   leave the conversation's continuation intact. After disposal the next
   runtime creates a new thread. Hosted-search capture and local request-error
   mapping from the Desktop patches remain intact. Identity headers report
-  1.5.2. No provider credentials or live services are used.
+  1.12.0. No provider credentials or live services are used.
 - **Coverage:** `pi-anthropic-message-threads.test.ts`,
   `pi-upstream-1.5-identity.test.ts`, `pi-upstream-1.5-contract.test.ts`,
   `pi-1.5-adapter-features.test.ts`, `pi-anthropic-strict-fallback.test.ts`,
-  `pi-ai-provider-sync.test.ts`, `provider-presets.test.ts`,
-  `scripts/pi-patch-hash.test.mjs`, `pnpm check:pi-patches`,
-  `pnpm check:pi-dependencies`.
+  `pi-ai-provider-sync.test.ts`, `provider-presets.test.ts`, and
+  `pnpm check:pi-kernel`.
 - **Specs:** [Pi dependency boundary](../../02-architecture/06-pi-runtime-dependency-boundary.md).
 - **Acceptance:** Offline runtime/contract validation.
 - **Milestone:** Maintenance.

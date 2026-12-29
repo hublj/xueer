@@ -8,12 +8,15 @@ boundaries must keep that split clear as upstream packages evolve.
 
 ## 2. Current ownership
 
-The sidecar pins `@earendil-works/pi-agent-core`, `pi-ai`, and
-`pi-coding-agent` together at exactly `1.5.2`; Desktop's `pi-ai` and `pi-mcp`
-development dependencies use the same release. Target-release package patches
-remain narrow compatibility deltas and are listed with their audited behavior
-in `docs/project/pi-150-adoption.md` and updated for 1.5.2 in
-`docs/project/pi-152-adoption.md`.
+The Pi release group is vendored in this repository under `vendor/pi/` as
+workspace packages (`@earendil-works/pi-agent-core`, `pi-ai`,
+`pi-coding-agent`, `pi-mcp`, and the rest of the release); the version the
+tree was taken from is recorded in `vendor/pi/upstream.json`. Local
+modifications stay as the delta patches in `vendor/pi/delta/`, listed in
+`vendor/pi/LOCAL-DELTA.md`; their history and audited behavior are described
+in `docs/project/pi-150-adoption.md` and `docs/project/pi-152-adoption.md`.
+`pnpm kernel:upgrade <version>` replaces the vendored tree with another
+upstream release (ADR 0355); `pnpm check:pi-kernel` verifies the layout.
 
 - `@earendil-works/pi-agent-core` supplies the agent loop and its stable agent,
   event, and tool types. Agent Runtime owns desktop-specific compaction,
@@ -23,9 +26,10 @@ in `docs/project/pi-150-adoption.md` and updated for 1.5.2 in
   behavior, and forwarding `serviceTier` through `streamSimple` for Fast mode
   (ADR 0334), remain covered by Xueer's pi-ai patch and contract tests.
 - Agent Runtime and subagents pass an explicit client identity: pi-ai keeps its
-  detailed versioned `User-Agent`, while `attribution: null` suppresses
-  pi-agent-core's default Pi attribution headers for OpenRouter, NVIDIA, and
-  OpenCode requests.
+  detailed, versioned `User-Agent`, with `client: "pi-ai"` on first-party
+  pi.dev requests, while `attribution: null` suppresses pi-agent-core's
+  default Pi attribution headers for OpenRouter, NVIDIA, and OpenCode
+  requests.
 - Rust `host-core` remains the sole owner of SQLite and authoritative durable
   session state. The Node sidecar asks it to persist checkpoints and tool
   outcomes through the existing RPC contract.
@@ -36,11 +40,13 @@ in `docs/project/pi-150-adoption.md` and updated for 1.5.2 in
   shim from `extensions/loader.ts`. The normal Desktop agent runtime,
   host-core checkpoint-compaction path, and durable session store do not use
   the package's AgentSession.
-- Native Pi sessions use pi-coding-agent's SDK-managed identity, whose
-  attribution follows that SDK's install-telemetry setting. The Desktop-owned
-  main and delegated Agent paths use the explicit identity above.
+- Native Pi sessions use pi-coding-agent's SDK-managed identity. Pi 1.12
+  removed install telemetry and the old `enableInstallTelemetry` switch;
+  legacy settings files still load, and native sessions send the SDK's
+  built-in Pi attribution. The Desktop-owned main and delegated Agent paths
+  use the explicit identity above.
 
-The extension shim is a versioned compatibility subset, not the full 1.5.2
+The extension shim is a versioned compatibility subset, not the full 1.12
 coding-agent API. Its legacy `VERSION` marker remains sourced from
 `TRUSTED_EXTENSION_KERNEL_VERSION` and intentionally identifies the modeled
 0.87.1 extension surface.
